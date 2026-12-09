@@ -20,16 +20,15 @@ import ChangePassword from "./pages/ChangePassword";
 import AdminDashboard from "./pages/AdminDashboard";
 
 import ProtectedRoute from "./components/ProtectedRoute";
-import { AuthProvider } from "./context/AuthContext";
 import AdminLayout from "./components/layouts/AdminLayout";
 import EmployeeLayout from "./components/layouts/EmployeeLayout";
 import RegisterAdmin from "./pages/RegisterAdmin";
 
 function App() {
     return (
-        <AuthProvider>
-            <BrowserRouter>
-                <Routes>
+
+        <BrowserRouter>
+            <Routes>
 
                 {/* Public Route */}
                 <Route path="/login" element={<Login />} />
@@ -68,7 +67,6 @@ function App() {
 
             </Routes>
         </BrowserRouter>
-        </AuthProvider>
     );
 }
 

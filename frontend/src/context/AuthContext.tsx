@@ -1,7 +1,8 @@
-
+"use client";
 import {
     createContext,
     useContext,
+    useEffect,
     useState,
     type ReactNode
 } from "react";
@@ -28,15 +29,18 @@ interface AuthProviderProps {
 }
 
 export const AuthProvider = ({ children }: AuthProviderProps) => {
-    const [token, setToken] = useState<string | null>(
-        () => localStorage.getItem("token")
-    );
+    const [token, setToken] = useState<string | null>(null);
+    const [user, setUser] = useState<AuthUser | null>(null);
+    const[isLoading, setIsLoading] = useState(true);
 
-    const [user, setUser] = useState<AuthUser | null>(() => {
+    useEffect(()=>{
+        const storedToken = localStorage.getItem("token");
         const storedUser = localStorage.getItem("user");
+        setToken(storedToken);
+        setUser(storedUser? JSON.parse(storedUser): null);
+        setIsLoading(false);
+    }, [])
 
-        return storedUser ? JSON.parse(storedUser) : null;
-    });
 
     const login = async (credentials: LoginInput) => {
         const result = await loginRequest(credentials);
