@@ -1,7 +1,7 @@
-
+"use client";
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
-import { Link } from "react-router-dom";
+import  Link  from "next/link";
 import type { CreateEmployeeInput } from "../types/employee";
 import type { Section } from "../types/section";
 
@@ -157,7 +157,7 @@ const EmployeeForm = ({
 
                         {cancelUrl && (
                             <Link
-                                to={cancelUrl}
+                                href={cancelUrl}
                                 className="edit-employee-cancel"
                             >
                                 Cancel

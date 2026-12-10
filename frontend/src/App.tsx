@@ -37,7 +37,7 @@ function App() {
                 {/* Admin Routes */}
                 <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
                     <Route element={<AdminLayout />}>
-                        <Route path="/dashboard" element={<AdminDashboard />} />
+                        {/* <Route path="/dashboard" element={<AdminDashboard />} />
 
                         <Route path="/employees" element={<EmployeeList />} />
                         <Route path="/employees/new" element={<AddEmployee />} />
@@ -48,7 +48,7 @@ function App() {
                         <Route path="/sections/new" element={<AddSection />} />
                         <Route path="/sections/:id/edit" element={<EditSection />} />
 
-                        <Route path="/users" element={<UserManagement />} />
+                        <Route path="/users" element={<UserManagement />} /> */}
                     </Route>
                 </Route>
 
