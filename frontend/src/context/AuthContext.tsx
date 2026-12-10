@@ -20,6 +20,7 @@ interface AuthContextType {
     isAuthenticated: boolean;
     login: (credentials: LoginInput) => Promise<void>;
     logout: () => Promise<void>;
+    isLoading: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -73,7 +74,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
                 token,
                 isAuthenticated: !!token,
                 login,
-                logout
+                logout,
+                isLoading
             }}
         >
             {children}

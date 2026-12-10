@@ -31,8 +31,8 @@ function App() {
             <Routes>
 
                 {/* Public Route */}
-                <Route path="/login" element={<Login />} />
-                <Route path="/register-admin" element={<RegisterAdmin />} />
+                {/* <Route path="/login" element={<Login />} /> */}
+                {/* <Route path="/register-admin" element={<RegisterAdmin />} /> */}
 
                 {/* Admin Routes */}
                 <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
